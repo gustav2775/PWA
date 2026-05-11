@@ -1,0 +1,30 @@
+
+<div class="content">
+  <h1>Geolocation API</h1>
+
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API#browser_compatibility"
+    >Поддержка в браузерах</a
+  >
+
+  <div class="context">
+
+    <div class="card">
+      <p class="info">Latitude: {{ latitude ?? '—' }}</p>
+      <p class="info">Longitude: {{ longitude ?? '—' }}</p>
+      <p class="info">Accuracy: {{ accuracy ?? '—' }} m</p>
+
+      @if (error) {
+        <p class="error">{{ error }}</p>
+      }
+    </div>
+
+    <div class="buttons">
+      <button class="btn primary" (click)="getCurrentLocation()">Get Location</button>
+
+      <button class="btn success" (click)="startTracking()">Start Tracking</button>
+
+      <button class="btn danger" (click)="stopTracking()">Stop</button>
+    </div>
+  </div>
+</div>

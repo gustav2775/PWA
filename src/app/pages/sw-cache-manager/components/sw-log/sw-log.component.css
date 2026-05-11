@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0; /* Важно для flex-контейнеров */
+  box-sizing: border-box;
+}
+
+.sw-log-panel {
+  border: 1px solid #d0d7de;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.sw-log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-shrink: 0; /* Не сжимать заголовок */
+}
+
+.sw-log-header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.sw-log-header button {
+  background: #1d4ed8;
+  border: none;
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  flex-shrink: 0; /* Не сжимать кнопку */
+}
+
+.sw-log-body {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0; /* Важно для flex-контейнеров */
+  display: flex;
+  flex-direction: column;
+}
+
+.sw-log-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  min-height: 0; /* Важно для flex-контейнеров */
+}
+
+.sw-log-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0; /* Не сжимать элементы списка */
+}
+
+.sw-log-list li:last-child {
+  border-bottom: none;
+}
+
+.sw-log-time {
+  color: #6b7280;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.sw-log-text {
+  color: #111827;
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+.sw-log-empty {
+  color: #6b7280;
+  padding: 1rem 0;
+  text-align: center;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.warn {
+  color: #b45309;
+}
+
+.error {
+  color: #dc2626;
+}

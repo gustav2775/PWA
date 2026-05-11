@@ -1,0 +1,55 @@
+<div class="content">
+  <h1>Wake Lock API</h1>
+
+  <a href="https://developer.mozilla.org/en-US/docs/Web/API/Wake_Lock_API#browser_compatibility"
+    >Поддержка в браузерах</a
+  >
+
+  <p class="description">API позволяет не давать экрану устройства переходить в спящий режим.</p>
+
+  <div class="context">
+    @if (!isSupported()) {
+      <div class="warning">Wake Lock API не поддерживается в этом браузере.</div>
+    }
+
+    @if (isSupported()) {
+      <div class="button-group">
+        <button class="button" (click)="enableWakeLock()" [disabled]="isActive()">
+          Включить Wake Lock
+        </button>
+
+        <button class="button button-danger" (click)="disableWakeLock()" [disabled]="!isActive()">
+          Отключить Wake Lock
+        </button>
+      </div>
+
+      <div class="status-card">
+        <div class="status-row">
+          <span>Статус:</span>
+
+          <span class="status-value" [class.active]="isActive()" [class.inactive]="!isActive()">
+            {{ isActive() ? 'Активен' : 'Не активен' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="events">
+        <h3 class="events-title">События</h3>
+
+        @if (events().length === 0) {
+          <div>Пока нет событий</div>
+        }
+
+        @if (events().length > 0) {
+          <ul class="event-list">
+            @for (event of events(); track $index) {
+              <li class="event-item">
+                {{ event }}
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
+  </div>
+</div>

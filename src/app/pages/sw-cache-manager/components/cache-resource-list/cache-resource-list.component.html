@@ -1,0 +1,38 @@
+<div class="cache-info-section">
+  <h3>Информация о кэшах</h3>
+
+  <div class="cache-summary">
+    <p><strong>Кэшей:</strong> {{ getCacheCount(cacheState()) }}</p>
+    <p><strong>Всего ресурсов:</strong> {{ getTotalItems(cacheState()) }}</p>
+    <p><strong>Обновлено:</strong> {{ formatDate(getTimestamp(cacheState())) }}</p>
+  </div>
+
+  <div class="caches-list">
+    <div class="cache-item" *ngFor="let cache of getCaches(cacheState()); let i = index">
+      <div class="cache-header">
+        <h4>{{ cache.name }}</h4>
+        <span class="cache-count">{{ cache.size }} ресурсов</span>
+      </div>
+      <div class="cache-urls">
+        <details>
+          <summary>Показать ресурсы</summary>
+          <ul>
+            <li *ngFor="let url of cache.urls | slice: 0 : 5">
+              <code>{{ extractPath(url) }}</code>
+            </li>
+            <li *ngIf="cache.urls.length > 5" class="more-items">
+              ... и еще {{ cache.urls.length - 5 }} ресурсов
+            </li>
+          </ul>
+        </details>
+      </div>
+      <button
+        class="btn-clear"
+        (click)="clearSpecificCache(cache.name)"
+        [disabled]="isClearing"
+      >
+        Очистить этот кэш
+      </button>
+    </div>
+  </div>
+</div>

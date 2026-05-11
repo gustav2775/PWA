@@ -1,0 +1,3 @@
+<p [ngClass]="swEnabled ? 'status-active' : 'status-inactive'">
+  {{ swEnabled ? swStatus() : '❌ Service Worker не поддерживается' }}
+</p>

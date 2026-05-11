@@ -1,0 +1,63 @@
+<div class="content">
+  <h1>Barcode Detector / Face Detector API</h1>
+
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/API/Contact_Picker_API#browser_compatibility"
+    >Поддержка в браузерах face detector</a
+  >
+
+  <a
+    href=" https://developer.mozilla.org/en-US/docs/Web/API/Barcode_Detection_API#browser_compatibility"
+    >Поддержка в браузерах barcode detector</a
+  >
+  <div class="context w-100">
+    <div class="buttons">
+      <button (click)="startCamera()">Включить камеру</button>
+      <button (click)="detectBarcodes()">Сканировать штрих-коды | qrcode</button>
+      <button (click)="detectFaces()">Найти лица</button>
+      <button class="danger" (click)="stopCamera()">Остановить камеру</button>
+    </div>
+
+    @if (!barcodeSupported) {
+      <div class="warning">Barcode Detector API не поддерживается</div>
+    }
+
+    @if (!faceSupported) {
+      <div class="warning">Face Detector API не поддерживается</div>
+    }
+
+    <video #video autoplay playsinline muted class="video"></video>
+
+    @if (barcodes.length > 0) {
+      <div class="section">
+        <h3>Штрих-коды</h3>
+
+        <div class="results">
+          @for (barcode of barcodes; track barcode.rawValue) {
+            <div class="card">
+              <div><b>Тип:</b> {{ barcode.format }}</div>
+              <div><b>Значение:</b> {{ barcode.rawValue }}</div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    @if (faces.length > 0) {
+      <div class="section">
+        <h3>Лица</h3>
+
+        <div class="results">
+          @for (face of faces; track $index) {
+            <div class="card">
+              <div><b>X:</b> {{ face.boundingBox.x | number: '1.0-0' }}</div>
+              <div><b>Y:</b> {{ face.boundingBox.y | number: '1.0-0' }}</div>
+              <div><b>Width:</b> {{ face.boundingBox.width | number: '1.0-0' }}</div>
+              <div><b>Height:</b> {{ face.boundingBox.height | number: '1.0-0' }}</div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

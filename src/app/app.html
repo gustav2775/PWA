@@ -1,0 +1,15 @@
+<nav class="nav">
+  <ul>
+    @for (item of menuItems; track item.link) {
+      <li class="menu-item">
+        <a [routerLink]="item.link">
+          {{ item.label }}
+        </a>
+      </li>
+    }
+  </ul>
+</nav>
+
+<div class="main">
+  <router-outlet />
+</div>

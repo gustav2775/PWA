@@ -1,0 +1,41 @@
+
+<div class="content">
+  <h1>Web Authentication</h1>
+
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API#browser_compatibility"
+    >Поддержка в браузерах</a
+  >
+
+  <div class="context">
+    <div class="auth-status" [class.success]="isAuthenticated" [class.fail]="!isAuthenticated">
+      @if (isAuthenticated) {
+        <div class="status-title">✔ Авторизован</div>
+        <div class="status-subtitle">Последний вход: {{ lastLoginTime | date: 'medium' }}</div>
+      } @else {
+        <div class="status-title">✖ Не авторизован</div>
+      }
+    </div>
+
+    <div class="card">
+      <p class="text">Использование passkey (Face ID / Touch ID / Windows Hello)</p>
+
+      <div class="button-group">
+        <button class="btn btn-primary" (click)="register()">Регистрация</button>
+
+        @if (isAuthenticated) {
+          <button class="btn btn-danger" (click)="logout()">Выйти</button>
+        } @else {
+          <button class="btn btn-success" (click)="login()">Вход</button>
+        }
+      </div>
+
+      @if (credentialId) {
+        <div class="status">
+          <span class="label">Credential ID:</span>
+          <code class="code">{{ credentialId }}</code>
+        </div>
+      }
+    </div>
+  </div>
+</div>

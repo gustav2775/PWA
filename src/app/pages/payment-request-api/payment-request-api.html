@@ -1,0 +1,61 @@
+    <div class="content">
+      <h1>Payment Request API</h1>
+
+      <div class="context">
+        <p class="text">
+          Поддержка API:
+          <strong>
+            {{ isSupported() ? 'Есть' : 'Нет' }}
+          </strong>
+        </p>
+
+        @if (paymentResult()) {
+          <div class="result">
+            <h3>Результат оплаты</h3>
+
+            <div class="row">
+              <span class="label">Метод:</span>
+              <span>{{ paymentResult()?.methodName }}</span>
+            </div>
+
+            <div class="row">
+              <span class="label">Статус:</span>
+              <span>{{ paymentResult()?.status }}</span>
+            </div>
+
+            <div class="row">
+              <span class="label">Email:</span>
+              <span>{{ paymentResult()?.email }}</span>
+            </div>
+
+            <div class="row">
+              <span class="label">Телефон:</span>
+              <span>{{ paymentResult()?.phone }}</span>
+            </div>
+
+            <div class="row">
+              <span class="label">Имя:</span>
+              <span>{{ paymentResult()?.name }}</span>
+            </div>
+
+            <div class="row">
+              <span class="label">Адрес:</span>
+              <span>{{ paymentResult()?.address }}</span>
+            </div>
+          </div>
+        }
+
+        <div class="actions">
+          <button
+            [disabled]="!isSupported() || loading()"
+            (click)="pay()"
+          >
+            @if (loading()) {
+              Обработка...
+            } @else {
+              Оплатить
+            }
+          </button>
+        </div>
+      </div>
+    </div>

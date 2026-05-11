@@ -1,0 +1,43 @@
+.nav {
+  position: fixed;
+  left: env(titlebar-area-x, 0);
+  top: env(titlebar-area-y, 0);
+  height: env(titlebar-area-height, 50px);
+  width: env(titlebar-area-width, 100%);
+  background: #333;
+  overflow-y: auto;
+}
+
+.nav ul {
+  padding-inline: 16px;
+  list-style: none;
+  margin: 0;
+  display: flex;
+  gap: 16px;
+}
+
+.nav ul li {
+  margin: 0;
+}
+
+.nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nav ul li a:hover {
+  text-decoration: underline;
+}
+
+.nav ul li a.active {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.main {
+  padding-top: env(titlebar-area-height, 50px);
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1200px) 120px;
+}

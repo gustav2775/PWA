@@ -1,0 +1,33 @@
+
+<div class="content">
+  <h1>Web Shared Api</h1>
+  
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share#browser_compatibility"
+    >Поддержка в браузерах</a
+  >
+
+  <div class="context">
+
+    <input class="input" [(ngModel)]="title" placeholder="Заголовок" />
+
+    <input class="input" [(ngModel)]="text" placeholder="Текст" />
+
+    <input class="input" [(ngModel)]="url" placeholder="URL" />
+
+    <input class="input" type="file" multiple (change)="onFilesSelected($event)" />
+
+    <button class="button" (click)="share()">Поделиться</button>
+
+    @if (status) {
+      <p class="status">{{ status }}</p>
+    }
+
+    @if (files.length) {
+      <ul class="file-list">
+        @for (file of files; track $index) {
+          <li>{{ file.name }}</li>
+        }
+      </ul>
+    }
+</div>

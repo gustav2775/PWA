@@ -1,0 +1,72 @@
+<div class="content">
+  <h1>Idle Detection API</h1>
+
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/API/Idle_Detection_API#browser_compatibility"
+    >Поддержка в браузерах</a
+  >
+  <div class="context">
+    <div class="buttons">
+      <button class="button" (click)="startDetection()" [disabled]="isStarted">
+        Запустить отслеживание
+      </button>
+
+      <button class="button danger" (click)="stopDetection()" [disabled]="!isStarted">
+        Остановить
+      </button>
+    </div>
+
+    <div class="status">
+      <p>
+        <strong>Поддержка API:</strong>
+        {{ isSupported ? 'Да' : 'Нет' }}
+      </p>
+
+      @if (isStarted) {
+        <p>
+          <strong>Статус пользователя:</strong>
+          {{ userState }}
+        </p>
+
+        <p>
+          <strong>Статус экрана:</strong>
+          {{ screenState }}
+        </p>
+      }
+    </div>
+
+    @if (!isSupported) {
+      <div class="warning">Idle Detection API не поддерживается в этом браузере</div>
+    }
+
+    @if (logs.length) {
+      <div class="logs">
+        <h3>История изменений</h3>
+
+        <div class="log-list">
+          @for (log of logs; track log.time) {
+            <div class="log-item">
+              <div>
+                <strong>{{ log.time }}</strong>
+              </div>
+
+              <div>
+                User:
+                <span class="badge">
+                  {{ log.userState }}
+                </span>
+              </div>
+
+              <div>
+                Screen:
+                <span class="badge">
+                  {{ log.screenState }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

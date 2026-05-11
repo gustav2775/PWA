@@ -1,0 +1,32 @@
+<div class="content">
+  <h1>File Handler API</h1>
+
+  <div class="context">
+    @if (!files.length) {
+      <div>Открой файл через PWA приложение</div>
+    }
+
+    @for (file of files; track file.name) {
+      <div class="row">
+        <span class="label">Имя:</span>
+        <span>{{ file.name }}</span>
+      </div>
+
+      <div class="row">
+        <span class="label">Тип:</span>
+        <span>{{ file.type }}</span>
+      </div>
+
+      <div class="row">
+        <span class="label">Размер:</span>
+        <span>{{ file.size }} bytes</span>
+      </div>
+
+      @if (file.text) {
+        <pre class="text-preview"
+          >{{ file.text }}
+        </pre>
+      }
+    }
+  </div>
+</div>

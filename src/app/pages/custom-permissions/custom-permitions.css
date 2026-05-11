@@ -1,0 +1,54 @@
+.summary {
+  padding: 12px;
+  border-radius: 8px;
+  background: #f3f3f3;
+  margin-bottom: 20px;
+}
+
+.permission-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.permission-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 16px;
+  gap: 18px;
+}
+
+.permission-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.permission-name {
+  font-weight: 600;
+}
+
+.permission-status {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.granted {
+  color: green;
+}
+
+.denied {
+  color: red;
+}
+
+.prompt {
+  color: orange;
+}
+
+.success {
+  color: green;
+  font-weight: bold;
+}

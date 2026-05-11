@@ -1,0 +1,3 @@
+<p [ngClass]="networkOnline() ? 'status-active' : 'status-inactive'" class="network-status">
+  {{ networkOnline() ? '✅ Сеть доступна' : '⚠️ Оффлайн режим' }}
+</p>

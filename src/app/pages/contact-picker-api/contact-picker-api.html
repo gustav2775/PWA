@@ -1,0 +1,30 @@
+
+<div class="content">
+  <h1>Contact Picker API</h1>
+
+  <a
+    href="https://developer.mozilla.org/en-US/docs/Web/API/Contact_Picker_API#browser_compatibility"
+    target="_blank"
+    >Поддержка в браузерах</a
+  >
+  <div class="context">
+    <button class="btn" (click)="pickContacts()" [disabled]="!isSupported">Выбрать контакты</button>
+
+    @if (!isSupported) {
+      <p class="warning">Contact Picker API не поддерживается</p>
+    }
+    @if (contacts.length) {
+      <div class="list">
+        <h3 class="title">Выбранные контакты:</h3>
+
+        @for (contact of contacts; track $index) {
+          <div class="card">
+            <div><b>Имя:</b> {{ contact.name?.[0] }}</div>
+            <div><b>Телефон:</b> {{ contact.tel?.[0] }}</div>
+            <div><b>Email:</b> {{ contact.email?.[0] }}</div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

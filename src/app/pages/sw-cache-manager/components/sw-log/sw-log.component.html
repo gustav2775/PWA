@@ -1,0 +1,19 @@
+<div class="sw-log-panel">
+  <header class="sw-log-header">
+    <h1>Service Worker logs</h1>
+    <button type="button" (click)="clearLogs()">Очистить</button>
+  </header>
+
+  <div class="sw-log-body" *ngIf="logs() as logs">
+    <div class="sw-log-empty" *ngIf="logs.length === 0">
+      Список логов пуст. Запросы сервис-воркера появятся здесь после работы.
+    </div>
+
+    <ul class="sw-log-list" *ngIf="logs.length > 0">
+      <li *ngFor="let log of logs" [attr.data-level]="log.level">
+        <span class="sw-log-time">{{ log.timestamp | date: 'HH:mm:ss' }}</span>
+        <span class="sw-log-text" [class]="log.level">{{ log.message }}</span>
+      </li>
+    </ul>
+  </div>
+</div>

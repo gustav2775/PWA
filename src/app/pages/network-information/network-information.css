@@ -1,0 +1,67 @@
+.title {
+  margin: 0 0 24px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.card {
+  background: #1e293b;
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid #334155;
+}
+
+.warning {
+  color: #fca5a5;
+  border-color: #7f1d1d;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.online {
+  background: #22c55e;
+}
+
+.offline {
+  background: #ef4444;
+}
+
+.status-text {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.info-item {
+  background: #0f172a;
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid #334155;
+}
+
+.label {
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+
+.value {
+  color: #94a3b8;
+  font-weight: 600;
+  word-break: break-word;
+}

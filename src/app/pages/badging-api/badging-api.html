@@ -1,0 +1,22 @@
+<div class="content">
+  <h1>Badging API</h1>
+
+  <div class="context">
+    <div class="support">
+      <strong>Поддержка:</strong>
+      {{ isSupported() ? 'Поддерживается' : 'Не поддерживается' }}
+    </div>
+
+    @if (isSupported()) {
+      <div class="actions">
+        <button class="button" (click)="setBadgeCount(1)">Badge: 1</button>
+
+        <button class="button" (click)="setBadgeCount(25)">Badge: 25</button>
+
+        <button class="button" (click)="setBadgeCount(999)">Badge: 999</button>
+
+        <button class="button danger" (click)="clearBadge()">Очистить badge</button>
+      </div>
+    }
+  </div>
+</div>

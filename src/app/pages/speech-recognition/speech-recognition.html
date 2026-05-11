@@ -1,0 +1,51 @@
+<div class="content">
+  <h1>Speech Recognition API</h1>
+
+  <div class="context">
+    <p class="label">
+      Поддержка:
+      <span [class.supported]="isSupported()">
+        {{ isSupported() ? 'Есть' : 'Нет' }}
+      </span>
+    </p>
+
+    <div class="actions">
+      <button (click)="startRecognition()" [disabled]="!isSupported() || isListening()">
+        Начать
+      </button>
+
+      <button class="button danger" (click)="stopRecognition()" [disabled]="!isListening()">
+        Остановить
+      </button>
+    </div>
+
+    <div class="status">
+      Статус:
+      <strong>
+        {{ isListening() ? 'Слушает...' : 'Остановлено' }}
+      </strong>
+    </div>
+
+    @if (interimText()) {
+      <div class="result interim">
+        <h3>Промежуточный текст</h3>
+
+        <p>{{ interimText() }}</p>
+      </div>
+    }
+
+    @if (finalText()) {
+      <div class="result">
+        <h3>Финальный текст</h3>
+
+        <p>{{ finalText() }}</p>
+      </div>
+    }
+
+    @if (errorMessage()) {
+      <div class="error">
+        {{ errorMessage() }}
+      </div>
+    }
+  </div>
+</div>

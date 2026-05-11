@@ -1,0 +1,30 @@
+.title {
+  margin: 0;
+  font-size: 28px;
+}
+
+.description {
+  margin: 0;
+  color: #555;
+  line-height: 1.5;
+}
+
+.support {
+  padding: 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button.danger {
+  background: #dc2626;
+}
+
+.status {
+  padding: 12px;
+  border-radius: 12px;
+  background: #f9fafb;
+}

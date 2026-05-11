@@ -1,0 +1,37 @@
+<div class="content">
+  <h1>Network Information API</h1>
+
+  <div class="context">
+    @if (!supported()) {
+      <div class="card warning">API не поддерживается в этом браузере</div>
+    }
+    
+    @if (supported()) {
+      <div class="status">
+        <span
+          class="dot"
+          [class.online]="network().online"
+          [class.offline]="!network().online"
+        ></span>
+
+        <span class="status-text">
+          {{ network().online ? 'Online' : 'Offline' }}
+        </span>
+      </div>
+
+      <div class="grid">
+        @for (item of items(); track item.label) {
+          <div class="info-item">
+            <div class="label">
+              {{ item.label }}
+            </div>
+
+            <div class="value">
+              {{ item.value }}
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

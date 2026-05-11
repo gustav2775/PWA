@@ -1,0 +1,38 @@
+<div class="content">
+  <h1>File System Access API</h1>
+
+  <a href="https://developer.mozilla.org/en-US/docs/Web/API/File_System_API#browser_compatibility"
+    >Поддержка в браузерах</a
+  >
+
+  <div class="context w-100">
+    <div class="buttons">
+      <button (click)="openFolder()">Open folder</button>
+      <button (click)="createFile()" [disabled]="!dirHandle">Create New file</button>
+    </div>
+
+    <div class="flex">
+      <div class="file-list">
+        <ul class="list">
+          @for (file of files; track $index) {
+            <li class="list_item">
+              <p (click)="openFile(file)">
+                {{ file.name }}
+              </p>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="file-list">
+        <h3>{{ currentFileName }}</h3>
+
+        <textarea class="text-editor" [(ngModel)]="content"> </textarea>
+
+        <div>
+          <button (click)="saveFile()" [disabled]="!currentFileHandle">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

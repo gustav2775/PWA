@@ -1,0 +1,29 @@
+<div class="content">
+  <h1>Declarative Web Push</h1>
+
+  <div class="context">
+    <div class="buttons">
+      <button class="btn" (click)="requestPermission()">Разрешить уведомления</button>
+
+      <button class="btn" (click)="subscribe()">Подписаться</button>
+    </div>
+
+    @if (subscription()) {
+      <div class="card">
+        <h3>Push Subscription</h3>
+
+        <pre>{{ subscription() | json }}</pre>
+      </div>
+    }
+
+    <div class="card">
+      <h3>Статус</h3>
+
+      <ul>
+        @for (log of logs(); track log) {
+          <li>{{ log }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</div>

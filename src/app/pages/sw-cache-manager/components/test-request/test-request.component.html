@@ -1,0 +1,13 @@
+<div class="test-request">
+  <h4>Тестовый запрос</h4>
+  <div class="input-group">
+    <input type="text" [(ngModel)]="testEndpoint" placeholder="/api/test" class="input-field" />
+    <button class="btn btn-test" (click)="makeTestRequest()" [disabled]="!swEnabled">
+      Отправить запрос
+    </button>
+  </div>
+  <div *ngIf="testResponse" class="test-response">
+    <p><strong>Ответ:</strong></p>
+    <pre>{{ testResponse }}</pre>
+  </div>
+</div>
